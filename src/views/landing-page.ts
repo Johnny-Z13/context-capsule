@@ -10,7 +10,7 @@ export function renderLandingPage(): string {
   <meta name="description" content="Use Context Capsule with your favourite coding agent to hand off a live coding task without starting over. Local-first, freshness-checked, and open source.">
   <meta name="keywords" content="coding agent handoff, Codex handoff, Claude Code handoff, Cursor handoff, Agent Skill, AI coding workflow, structured handoff">
   <meta name="robots" content="index, follow">
-  <meta name="author" content="Z13Labs">
+  <meta name="author" content="Z13 Labs">
   <link rel="canonical" href="https://www.contextcapsule.ai">
   <meta property="og:title" content="Context Capsule — Switch coding agents without losing the thread">
   <meta property="og:description" content="A local-first Agent Skill for structured, freshness-checked coding handoffs.">
@@ -38,8 +38,8 @@ export function renderLandingPage(): string {
     "codeRepository": "https://github.com/Johnny-Z13/context-capsule",
     "creator": {
       "@type": "Organization",
-      "name": "Z13Labs",
-      "url": "https://z13labs.com"
+      "name": "Z13 Labs",
+      "url": "https://www.z13labs.com/"
     }
   }
   </script>
@@ -629,7 +629,7 @@ export function renderLandingPage(): string {
         <a href="/llms.txt">llms.txt</a>
         <a href="https://www.proofslip.ai">ProofSlip</a>
         <a href="https://github.com/Johnny-Z13/context-capsule">GitHub</a>
-        <a href="https://z13labs.com">Z13Labs</a>
+        <a href="https://www.z13labs.com/">Z13 Labs</a>
         <a href="mailto:hello@z13labs.com">hello@z13labs.com</a>
       </nav>
       <div class="footer-note">Context expires. Decisions transfer.</div>
