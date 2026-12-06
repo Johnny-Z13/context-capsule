@@ -21,7 +21,7 @@ Create a hosted context capsule only when the user explicitly wants a short-live
 | `decisions` | string[] | No | Key decisions made (max 20 items) |
 | `next_steps` | string[] | No | What should happen next (max 20 items) |
 | `payload` | object | No | Structured JSON data (max 32KB) |
-| `refs` | object | No | Workflow references (workflow_id, agent_id, etc.) |
+| `refs` | object | No | Strings or lists of strings, including ProofSlip receipt IDs |
 | `expires_in` | number | No | TTL in seconds (60–604800, default 24 hours) |
 | `idempotency_key` | string | No | Prevents duplicate capsules on retry |
 | `audience` | "human" | No | Enrich view page with social cards |
@@ -56,7 +56,7 @@ Agent calls create_capsule:
   decisions: ["Keep the legacy endpoint for three consumers"]
   next_steps: ["Run the staging smoke test", "Ask before release"]
   payload: { verification: [{ command: "npm test", result: "71 passed", source: "observed" }] }
-  refs: { receipt_ids: [] }
+  refs: { receipt_ids: ["rct_example1", "rct_example2"] }
 
 → Returns capsule_id and capsule_url
 
@@ -68,6 +68,10 @@ Agent calls fetch_capsule:
 → Returns full context: summary, decisions, next_steps, payload, refs
 → Agent inspects the handoff, then checks current repository state before continuing
 ```
+
+## Package checks
+
+Run `npm ci` and `npm test` in `packages/mcp-server`. The test builds the CLI and checks its advertised expiry and receipt handling against a local HTTP fixture. Packing the npm release runs the same check.
 
 ## Setup
 

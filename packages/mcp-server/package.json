@@ -21,6 +21,8 @@
   ],
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node --test tests/cli.mjs",
+    "prepack": "npm test",
     "dev": "tsx src/index.ts"
   },
   "dependencies": {
