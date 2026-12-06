@@ -7,7 +7,7 @@ export async function sendEmail(opts: {
 }): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
-    console.error(JSON.stringify({ level: 'error', msg: 'RESEND_API_KEY not set, skipping email', to: opts.to }))
+    console.error(JSON.stringify({ level: 'error', msg: 'RESEND_API_KEY not set, skipping email' }))
     return false
   }
 
@@ -27,14 +27,13 @@ export async function sendEmail(opts: {
     })
 
     if (!res.ok) {
-      const body = await res.text().catch(() => '')
-      console.error(JSON.stringify({ level: 'error', msg: 'Resend API error', status: res.status, body, to: opts.to }))
+      console.error(JSON.stringify({ level: 'error', msg: 'Resend API error', status: res.status }))
       return false
     }
 
     return true
-  } catch (err) {
-    console.error(JSON.stringify({ level: 'error', msg: 'sendEmail failed', error: String(err), to: opts.to }))
+  } catch {
+    console.error(JSON.stringify({ level: 'error', msg: 'sendEmail failed' }))
     return false
   }
 }

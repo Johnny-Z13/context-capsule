@@ -136,6 +136,7 @@ export function renderDocsPage(): string {
   <div class="container">
     <a href="/" class="back-link">← contextcapsule.ai</a>
     <h1><a href="/docs">API Documentation</a></h1>
+    <p><a href="/privacy">How hosted sharing and expiry affect your privacy</a></p>
     <p class="subtitle">Optional hosted sharing for Context Capsule coding handoffs</p>
 
     <div class="section">

@@ -4,8 +4,8 @@ import { getTestDb } from '../helpers.js'
 import { apiKeys } from '../../src/db/schema.js'
 import { eq } from 'drizzle-orm'
 
-// These tests hit the database in DATABASE_URL — skip when it isn't configured
-const hasDb = !!process.env.DATABASE_URL
+// These tests hit the database in TEST_DATABASE_URL — skip when it isn't configured
+const hasDb = !!process.env.TEST_DATABASE_URL
 
 const createdEmails: string[] = []
 let ipCounter = 0

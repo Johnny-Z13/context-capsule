@@ -25,9 +25,30 @@ export const requestId = createMiddleware(async (c, next) => {
 
 export function bodyLimit(maxBytes: number) {
   return createMiddleware(async (c, next) => {
-    const contentLength = c.req.header('content-length')
-    if (contentLength && parseInt(contentLength, 10) > maxBytes) {
-      return errorResponse(c, 413, 'payload_too_large', `Request body must be ${Math.floor(maxBytes / 1024)}KB or smaller.`)
+    const tooLarge = () => errorResponse(c, 413, 'payload_too_large',
+      `Request body must be ${Math.floor(maxBytes / 1024)}KB or smaller.`)
+    if (Number(c.req.header('content-length')) > maxBytes) return tooLarge()
+    const stream = c.req.raw.body
+    if (stream) {
+      // Bound memory even when the sender omits or understates Content-Length.
+      const reader = stream.getReader()
+      const bytes = new Uint8Array(maxBytes)
+      let size = 0
+      try {
+        while (true) {
+          const { done, value } = await reader.read()
+          if (done) break
+          if (size + value.length > maxBytes) {
+            void reader.cancel().catch(() => {})
+            return tooLarge()
+          }
+          bytes.set(value, size)
+          size += value.length
+        }
+      } finally {
+        reader.releaseLock()
+      }
+      c.req.raw = new Request(c.req.raw, { body: bytes.subarray(0, size) })
     }
     await next()
   })
@@ -37,5 +58,12 @@ export const securityHeaders = createMiddleware(async (c, next) => {
   await next()
   c.header('X-Content-Type-Options', 'nosniff')
   c.header('X-Frame-Options', 'DENY')
-  c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
+  if (['/v1/', '/dev/', '/cron/', '/capsule/'].some(prefix => c.req.path.startsWith(prefix))) {
+    c.header('Cache-Control', 'private, no-store')
+    c.header('Referrer-Policy', 'no-referrer')
+    c.header('X-Robots-Tag', 'noindex, nofollow')
+    c.header('Vary', 'Accept', { append: true })
+  } else {
+    c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
+  }
 })

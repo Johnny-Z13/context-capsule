@@ -22,16 +22,16 @@
   "scripts": {
     "build": "tsc",
     "test": "npm run build && node --test tests/cli.mjs",
-    "prepack": "npm test",
+    "prepack": "npm test 1>&2",
     "dev": "tsx src/index.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
-    "zod": "^3.25.0"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "tsx": "^4.21.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.0"
   },
   "engines": {

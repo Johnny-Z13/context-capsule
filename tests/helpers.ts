@@ -6,7 +6,8 @@ import { sha256 } from '../src/lib/hash.js'
 import { eq } from 'drizzle-orm'
 
 export function getTestDb() {
-  const sql = neon(process.env.DATABASE_URL!)
+  if (!process.env.TEST_DATABASE_URL) throw new Error('Set TEST_DATABASE_URL to a dedicated test database.')
+  const sql = neon(process.env.TEST_DATABASE_URL)
   return drizzle(sql)
 }
 

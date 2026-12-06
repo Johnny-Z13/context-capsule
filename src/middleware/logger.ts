@@ -1,3 +1,4 @@
+import { routePath } from 'hono/route'
 import { createMiddleware } from 'hono/factory'
 
 export const requestLogger = createMiddleware(async (c, next) => {
@@ -11,7 +12,7 @@ export const requestLogger = createMiddleware(async (c, next) => {
   const log = {
     ts: new Date().toISOString(),
     method: c.req.method,
-    path: c.req.path,
+    path: routePath(c) || '[unmatched]',
     status: c.res.status,
     latency_ms: latencyMs,
     request_id: (c as any).get('requestId') || null,

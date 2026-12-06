@@ -603,7 +603,7 @@ export function renderLandingPage(): string {
           <div class="pair-role">Evidence</div>
           <h2>ProofSlip</h2>
           <p>What did the release environment actually attest, and can the next agent verify it?</p>
-          <a class="pair-link" href="https://www.proofslip.ai">Check the release-proof product →</a>
+          <a class="pair-link" href="https://proofslip.ai">Check the release-proof product →</a>
         </article>
       </div>
     </section>
@@ -626,8 +626,9 @@ export function renderLandingPage(): string {
     <footer>
       <nav class="footer-nav" aria-label="Footer">
         <a href="/docs">Hosted API</a>
+        <a href="/privacy">Privacy</a>
         <a href="/llms.txt">llms.txt</a>
-        <a href="https://www.proofslip.ai">ProofSlip</a>
+        <a href="https://proofslip.ai">ProofSlip</a>
         <a href="https://github.com/Johnny-Z13/context-capsule">GitHub</a>
         <a href="https://www.z13labs.com/">Z13 Labs</a>
         <a href="mailto:hello@z13labs.com">hello@z13labs.com</a>

@@ -28,11 +28,11 @@ export function registerCreateCapsuleTool(
         .optional()
         .describe('What should happen next (max 20 items, 500 chars each)'),
       payload: z
-        .record(z.unknown())
+        .record(z.string(), z.unknown())
         .optional()
         .describe('Optional structured JSON data (max 32KB)'),
       refs: z
-        .record(z.union([z.string(), z.array(z.string())]))
+        .record(z.string(), z.union([z.string(), z.array(z.string())]))
         .optional()
         .describe('Optional workflow references (workflow_id, agent_id, session_id, receipt_ids, etc.)'),
       expires_in: z

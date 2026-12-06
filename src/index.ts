@@ -1,3 +1,4 @@
+import { routePath } from 'hono/route'
 import { Hono } from 'hono'
 import { capsulesRouter } from './routes/capsules.js'
 import { fetchRouter } from './routes/fetch.js'
@@ -5,6 +6,7 @@ import { authRouter } from './routes/auth.js'
 import { cronRouter } from './routes/cron.js'
 import { renderLandingPage } from './views/landing-page.js'
 import { renderDevConsole } from './views/dev-console.js'
+import { renderPrivacyPage } from './views/privacy-page.js'
 import { renderDocsPage } from './views/docs-page.js'
 import { renderLlmsTxt } from './views/llms-txt.js'
 import { renderLlmsFullTxt } from './views/llms-full-txt.js'
@@ -30,10 +32,10 @@ app.onError((err, c) => {
   const requestIdValue = (c as any).get('requestId') || null
   console.error(JSON.stringify({
     ts: new Date().toISOString(),
-    error: err.message,
+    error: err.name,
     request_id: requestIdValue,
     method: c.req.method,
-    path: c.req.path,
+    path: routePath(c) || '[unmatched]',
   }))
 
   return c.json({
@@ -84,6 +86,7 @@ app.get('/example', (c) => {
 })
 
 // Discovery endpoints
+app.get('/privacy', (c) => c.html(renderPrivacyPage()))
 app.get('/docs', (c) => c.html(renderDocsPage()))
 app.get('/llms.txt', (c) => {
   c.header('Content-Type', 'text/plain; charset=utf-8')
@@ -123,7 +126,7 @@ app.get('/.well-known/ai-plugin.json', (c) => {
     api: { type: 'openapi', url: 'https://www.contextcapsule.ai/.well-known/openapi.json' },
     logo_url: 'https://www.contextcapsule.ai/og-image.png',
     contact_email: 'hello@z13labs.com',
-    legal_info_url: 'https://www.contextcapsule.ai',
+    legal_info_url: 'https://www.contextcapsule.ai/privacy',
   })
 })
 app.get('/.well-known/agent.json', (c) => {
@@ -170,6 +173,7 @@ app.get('/sitemap.xml', (c) => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.contextcapsule.ai</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.contextcapsule.ai/docs</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.contextcapsule.ai/privacy</loc></url>
   <url><loc>https://www.contextcapsule.ai/example</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>`)
 })

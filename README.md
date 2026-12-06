@@ -6,7 +6,7 @@ Context Capsule is an open-source, local-first Agent Skill for handing a live co
 
 The receiving agent checks whether the handoff is still compatible before trusting it.
 
-[Website](https://www.contextcapsule.ai) · [Skill source](.agents/skills/contextcapsule-handoff/SKILL.md) · [Current direction](docs/current-direction.md) · [Example handoff](https://www.contextcapsule.ai/example) · [Optional hosted API](https://www.contextcapsule.ai/docs) · [ProofSlip](https://www.proofslip.ai)
+[Website](https://www.contextcapsule.ai) · [Skill source](.agents/skills/contextcapsule-handoff/SKILL.md) · [Current direction](docs/current-direction.md) · [Example handoff](https://www.contextcapsule.ai/example) · [Optional hosted API](https://www.contextcapsule.ai/docs) · [Privacy](https://www.contextcapsule.ai/privacy) · [ProofSlip](https://proofslip.ai)
 
 ## Install the Agent Skill
 
@@ -173,7 +173,7 @@ The MCP server exposes `create_capsule`, `fetch_capsule`, and `signup` against t
 
 ## Self-Hosting
 
-Requirements: Node.js 18+ and PostgreSQL.
+Requirements: Node.js 20+ and PostgreSQL.
 
 ```bash
 git clone https://github.com/Johnny-Z13/context-capsule.git
@@ -197,6 +197,8 @@ Environment variables:
 | `NODEJS_HELPERS` | Vercel | Set to `0` for the deployment runtime |
 
 ## Development
+
+The database tests create and remove records. Set `TEST_DATABASE_URL` to a separate, migrated test database to run them. Without it these tests are skipped. The test runner rejects matching application and test database URLs, including pooled and direct forms of the same Neon endpoint.
 
 ```bash
 npm run dev

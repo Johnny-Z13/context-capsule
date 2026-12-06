@@ -2,8 +2,8 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import app from '../../src/index.js'
 import { seedTestApiKey, cleanupTestApiKey } from '../helpers.js'
 
-// These tests hit the database in DATABASE_URL — skip when it isn't configured
-const hasDb = !!process.env.DATABASE_URL
+// These tests hit the database in TEST_DATABASE_URL — skip when it isn't configured
+const hasDb = !!process.env.TEST_DATABASE_URL
 
 let apiKey: string
 let keyId: string
