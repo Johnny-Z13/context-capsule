@@ -11,8 +11,10 @@ The receiving agent checks whether the handoff is still compatible before trusti
 ## Install the Agent Skill
 
 ```bash
-npx skills add Johnny-Z13/context-capsule --skill contextcapsule-handoff
+npx skills@1.10.1 add Johnny-Z13/context-capsule --skill contextcapsule-handoff --agent codex --copy
 ```
+
+Run this in the project repository. For Claude Code, Gemini CLI, Google Antigravity and Cursor, see the [agent-specific setup and prompts](https://www.contextcapsule.ai/#get-started).
 
 The skill uses an open `SKILL.md` plus a dependency-free Node helper. It is intended for Codex, Claude Code, Cursor, and other tools that support the [Agent Skills format](https://agentskills.io).
 

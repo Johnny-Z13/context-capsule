@@ -6,7 +6,7 @@ export function renderLandingPage(): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Context Capsule — Coding handoffs that survive agent switches</title>
+  <title>Context Capsule — Handoffs between coding agents</title>
   <meta name="description" content="Use Context Capsule with your favourite coding agent to hand off a live coding task without starting over. Local-first, freshness-checked, and open source.">
   <meta name="keywords" content="coding agent handoff, Codex handoff, Claude Code handoff, Cursor handoff, Agent Skill, AI coding workflow, structured handoff">
   <meta name="robots" content="index, follow">
@@ -165,30 +165,7 @@ export function renderLandingPage(): string {
       background: var(--panel);
       border: 1px solid var(--line);
     }
-    .install-label {
-      margin-bottom: .65rem;
-      color: var(--quiet);
-      font-size: .66rem;
-      text-transform: uppercase;
-      letter-spacing: .13em;
-    }
-    .install-row {
-      display: flex;
-      align-items: stretch;
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-    }
-    .install-command {
-      flex: 1;
-      overflow-x: auto;
-      padding: .95rem 1rem;
-      background: #080808;
-      color: #96c68a;
-      font-size: .78rem;
-      white-space: nowrap;
-    }
-    .copy-button, .primary-link, .secondary-link {
+    .primary-link, .secondary-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -200,25 +177,13 @@ export function renderLandingPage(): string {
       font-size: .72rem;
       text-decoration: none;
     }
-    .copy-button:hover, .primary-link:hover { background: #15803d; }
-    .install-actions {
-      display: flex;
-      justify-content: center;
-      gap: .65rem;
-      margin-top: 1rem;
-    }
+    .primary-link:hover { background: #15803d; }
     .secondary-link {
       background: transparent;
       border-color: #333;
       color: #aaa;
     }
     .secondary-link:hover { border-color: #666; color: white; }
-    .install-note {
-      margin: .9rem 0 0;
-      color: var(--quiet);
-      font-size: .68rem;
-      text-align: center;
-    }
     section { margin-bottom: 5.5rem; }
     .section-label { margin-bottom: 1.5rem; text-align: center; }
     .section-heading {
@@ -293,100 +258,6 @@ export function renderLandingPage(): string {
       color: var(--muted);
       font-size: .72rem;
     }
-    .onboarding-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      margin-top: 2.5rem;
-      background: var(--line);
-      border: 1px solid var(--line);
-    }
-    .onboarding-card {
-      display: flex;
-      min-width: 0;
-      min-height: 360px;
-      flex-direction: column;
-      padding: 1.35rem;
-      background: var(--background);
-    }
-    .onboarding-card .step-number { margin-bottom: 1.7rem; }
-    .onboarding-card h2 { margin: 0 0 .6rem; font-size: .94rem; font-weight: normal; }
-    .onboarding-card > p { margin: 0; color: var(--muted); font-size: .71rem; }
-    .onboarding-card .install-row {
-      flex-direction: column;
-      margin-top: auto;
-    }
-    .onboarding-card .install-command { padding: .85rem; font-size: .63rem; }
-    .onboarding-card .copy-button { min-height: 40px; }
-    .setup-option {
-      margin-top: .8rem;
-      padding-top: .8rem;
-      border-top: 1px solid var(--line);
-    }
-    .setup-label {
-      display: block;
-      margin-bottom: .45rem;
-      color: var(--quiet);
-      font-size: .59rem;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    .setup-prompt {
-      display: block;
-      max-height: 5.4rem;
-      padding: .75rem;
-      overflow: auto;
-      border: 1px solid var(--line);
-      background: #080808;
-      color: var(--muted);
-      font-size: .6rem;
-      line-height: 1.55;
-    }
-    .setup-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .7rem;
-      margin-top: .55rem;
-    }
-    .setup-actions button {
-      border: 1px solid #333;
-      padding: .55rem .65rem;
-      background: transparent;
-      color: var(--text);
-      font: .61rem 'Departure Mono', monospace;
-      cursor: pointer;
-    }
-    .setup-actions button:hover { border-color: var(--green); }
-    .setup-actions a { color: var(--muted); font-size: .59rem; }
-    .prompt-box {
-      margin-top: auto;
-      padding: 1rem;
-      border: 1px solid #333;
-      background: #080808;
-      color: #c2c2c2;
-      font-size: .68rem;
-      line-height: 1.7;
-    }
-    .prompt-box::before { content: '> '; color: var(--green); }
-    .resume-result {
-      margin-top: auto;
-      padding: 1rem;
-      border-left: 2px solid var(--green);
-      background: #080808;
-      color: #aaa;
-      font-size: .67rem;
-    }
-    .resume-result strong { display: block; margin-bottom: .3rem; color: var(--green); font-weight: normal; }
-    .start-note {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-top: 1rem;
-      color: var(--quiet);
-      font-size: .66rem;
-    }
-    .start-note a { color: var(--muted); }
     .card-grid { grid-template-columns: 1fr 1fr; }
     .card code { color: #96c68a; font-size: .68rem; }
     .trust-box {
@@ -440,12 +311,80 @@ export function renderLandingPage(): string {
       .hero h1 { font-size: clamp(2.45rem, 12vw, 4rem); }
       .hero-actions { align-items: stretch; flex-direction: column; }
       .hero-actions a { width: 100%; }
-      .install-row { flex-direction: column; }
-      .copy-button { width: 100%; }
-      .install-actions { flex-direction: column; }
-      .steps, .card-grid, .pair-grid, .hosted, .onboarding-grid { grid-template-columns: 1fr; }
-      .onboarding-card { min-height: auto; }
-      .start-note { align-items: flex-start; flex-direction: column; }
+      .steps, .card-grid, .pair-grid, .hosted { grid-template-columns: 1fr; }
+    }
+    .agent-pill:hover, .agent-pill:focus-visible {
+      border-color: #8befa5;
+      color: #eaf7ec;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .agent-setup, .first-tasks {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+    }
+    .agent-setup { max-width: 760px; }
+    .agent-setup details, .first-task {
+      min-width: 0;
+      border: 1px solid #424242;
+      border-radius: 0.5rem;
+      background: var(--panel);
+    }
+    .agent-setup details[open] { border-color: #6e977e; }
+    .agent-setup summary {
+      cursor: pointer;
+      padding: 1rem;
+      color: #f0f0e9;
+      font-size: 0.9rem;
+      scroll-margin-top: 1rem;
+    }
+    .agent-setup summary::marker { color: #8befa5; }
+    .agent-setup summary:focus-visible, .task-action:focus-visible {
+      outline: 2px solid #8befa5;
+      outline-offset: 3px;
+    }
+    .agent-setup-body, .first-task { padding: 1rem; }
+    .agent-setup-body { border-top: 1px solid #353535; }
+    .agent-setup-body p, .first-task p, .agent-note {
+      color: #b5b5ad;
+      font: 0.92rem/1.55 system-ui, sans-serif;
+      margin: 0.65rem 0;
+    }
+    .agent-note a, .first-task a, .agent-setup-body a {
+      color: #8befa5;
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+    .agent-snippet {
+      display: block;
+      padding: 0.85rem;
+      border: 1px solid #393939;
+      border-radius: 0.25rem;
+      background: #080808;
+      color: #e3efdf;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    .task-action {
+      min-height: 44px;
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid #699579;
+      border-radius: 0.25rem;
+      background: #163322;
+      color: #eff9ed;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.72rem;
+    }
+    .task-action:hover { background: #254c34; }
+    .first-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .first-task h3 { margin: 0; color: #f0f0e9; font-size: 1rem; font-weight: normal; }
+    @media (max-width: 680px) {
+      .first-tasks { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -455,7 +394,7 @@ export function renderLandingPage(): string {
       <a class="wordmark" href="/">Context Capsule</a>
       <nav class="topnav" aria-label="Primary">
         <a href="#how-it-works">How it works</a>
-        <a href="/docs">Hosted API</a>
+        <a href="#developer-integrations">Developer integrations</a>
         <a href="https://github.com/Johnny-Z13/context-capsule">GitHub</a>
         <a class="top-cta" href="#get-started">Get started</a>
       </nav>
@@ -467,21 +406,22 @@ export function renderLandingPage(): string {
         <h1>Switch coding agents without losing the thread.</h1>
         <p class="hero-copy">Context Capsule gives the next coding agent a <strong>small, checkable handoff</strong>—what changed, what matters, what was verified, and exactly what to do next.</p>
         <div class="hero-actions">
-          <a class="primary-link" href="#get-started">Use with your coding agent</a>
-          <a class="secondary-link" href="/example">See an example handoff</a>
+          <a class="primary-link" href="#get-started">Install the agent skill</a>
+          <a class="secondary-link" href="#create-handoff">Create or resume a handoff</a>
         </div>
-        <p class="hero-note">Install once · works locally · no account, API key, or upload</p>
+        <p class="hero-note">Local handoffs need no account, API key or upload</p>
         <div class="agent-line" aria-label="Compatible coding agents">
-          <span>Works with</span>
-          <span class="agent-pill">Codex</span>
-          <span class="agent-pill">Claude Code</span>
-          <span class="agent-pill">Cursor</span>
-          <span class="agent-pill">Compatible agents</span>
+          <span>Choose an agent</span>
+          <a class="agent-pill" href="#setup-codex">Codex</a>
+          <a class="agent-pill" href="#setup-claude-code">Claude Code</a>
+          <a class="agent-pill" href="#setup-gemini-cli">Gemini CLI</a>
+          <a class="agent-pill" href="#setup-antigravity">Google Antigravity</a>
+          <a class="agent-pill" href="#setup-cursor">Cursor</a>
         </div>
       </div>
 
       <div class="hero-result" aria-labelledby="example-label">
-        <div class="section-label" id="example-label">What the next agent receives</div>
+        <div class="section-label" id="example-label">Sample handoff</div>
         <div class="printout-shell">
           <div class="printout-header"><span>Context Capsule / coding-handoff/v1</span><span class="status">Compatible</span></div>
           <div class="printout-row">
@@ -510,45 +450,73 @@ export function renderLandingPage(): string {
     </section>
 
     <section id="get-started">
-      <div class="section-label">Use the agent you already work with</div>
-      <h2 class="section-heading">Hand off a live coding task in three steps.</h2>
-      <p class="section-intro">No new app to learn. Add the skill, ask the current agent to package the useful state, then point the next agent at the handoff.</p>
-      <div class="onboarding-grid">
-        <article class="onboarding-card">
-          <div class="step-number">01 / INSTALL</div>
-          <h2>Add the skill once</h2>
-          <p>The readable skill teaches your agent how to create and resume a safe local handoff.</p>
-          <div class="install-row">
-            <code class="install-command" id="install-command">npx skills add Johnny-Z13/context-capsule --skill contextcapsule-handoff</code>
-            <button class="copy-button" id="copy-button" type="button" aria-live="polite" onclick="copyInstall()">Copy install command</button>
+      <h2 class="section-heading">Choose your coding agent</h2>
+      <p class="section-intro">Install the open-source Context Capsule skill in your project. The installer needs Node.js, npm and Git. Install in each agent that will use the workflow.</p>
+      <div class="agent-setup">
+        <details name="agent-setup" id="setup-codex" data-agent-setup open>
+          <summary>Codex</summary>
+          <div class="agent-setup-body">
+            <p>Run this in your repository. The skill is installed under <code>.agents/skills/</code>.</p>
+            <code class="agent-snippet" id="install-codex">npx skills@1.10.1 add Johnny-Z13/context-capsule --skill contextcapsule-handoff --agent codex --copy</code>
+            <button class="task-action" type="button" hidden data-copy-target="install-codex" aria-live="polite">Copy Codex install command</button>
+            <p>Reopen Codex in this repository if the skill does not appear.</p>
           </div>
-          <div class="setup-option">
-            <span class="setup-label">Or paste this into your agent</span>
-            <code class="setup-prompt" id="setup-prompt">Install the contextcapsule-handoff skill from https://github.com/Johnny-Z13/context-capsule using the skills CLI. Then explain how to create and resume a local handoff in this repository. Do not write files yet.</code>
-            <div class="setup-actions">
-              <button id="copy-setup-button" type="button" aria-live="polite" onclick="copySetupPrompt()">Copy AI setup prompt</button>
-              <a href="https://github.com/Johnny-Z13/context-capsule/tree/main/.agents/skills/contextcapsule-handoff">View on GitHub</a>
-            </div>
+        </details>
+        <details name="agent-setup" id="setup-claude-code" data-agent-setup>
+          <summary>Claude Code</summary>
+          <div class="agent-setup-body">
+            <p>Run this in your repository. The skill is installed under <code>.claude/skills/</code>.</p>
+            <code class="agent-snippet" id="install-claude-code">npx skills@1.10.1 add Johnny-Z13/context-capsule --skill contextcapsule-handoff --agent claude-code --copy</code>
+            <button class="task-action" type="button" hidden data-copy-target="install-claude-code" aria-live="polite">Copy Claude Code install command</button>
+            <p>Reopen Claude Code in this repository if the skill does not appear.</p>
           </div>
+        </details>
+        <details name="agent-setup" id="setup-gemini-cli" data-agent-setup>
+          <summary>Gemini CLI</summary>
+          <div class="agent-setup-body">
+            <p>Run this in your repository. The skill is installed under <code>.agents/skills/</code>.</p>
+            <code class="agent-snippet" id="install-gemini-cli">npx skills@1.10.1 add Johnny-Z13/context-capsule --skill contextcapsule-handoff --agent gemini-cli --copy</code>
+            <button class="task-action" type="button" hidden data-copy-target="install-gemini-cli" aria-live="polite">Copy Gemini CLI install command</button>
+            <p>Reopen Gemini CLI in this repository if the skill does not appear.</p>
+          </div>
+        </details>
+        <details name="agent-setup" id="setup-antigravity" data-agent-setup>
+          <summary>Google Antigravity</summary>
+          <div class="agent-setup-body">
+            <p>Run this in your repository. The skill is installed under <code>.agents/skills/</code>.</p>
+            <code class="agent-snippet" id="install-antigravity">npx skills@1.10.1 add Johnny-Z13/context-capsule --skill contextcapsule-handoff --agent antigravity --copy</code>
+            <button class="task-action" type="button" hidden data-copy-target="install-antigravity" aria-live="polite">Copy Google Antigravity install command</button>
+            <p>Reopen Google Antigravity in this repository if the skill does not appear.</p>
+          </div>
+        </details>
+        <details name="agent-setup" id="setup-cursor" data-agent-setup>
+          <summary>Cursor</summary>
+          <div class="agent-setup-body">
+            <p>Run this in your repository. The skill is installed under <code>.agents/skills/</code>.</p>
+            <code class="agent-snippet" id="install-cursor">npx skills@1.10.1 add Johnny-Z13/context-capsule --skill contextcapsule-handoff --agent cursor --copy</code>
+            <button class="task-action" type="button" hidden data-copy-target="install-cursor" aria-live="polite">Copy Cursor install command</button>
+            <p>Reopen Cursor in this repository if the skill does not appear.</p>
+          </div>
+        </details>
+      </div>
+      <p class="agent-note"><a href="https://github.com/Johnny-Z13/context-capsule/tree/main/.agents/skills/contextcapsule-handoff">Read the skill source</a> for the instructions, Node helper and manual installation files.</p>
+      <h2 class="section-heading" id="create-handoff">Pass a task between agents</h2>
+      <div class="first-tasks">
+        <article class="first-task">
+          <h3>Create a handoff</h3>
+          <p>Ask the agent working on the task to draft a short handoff with the decisions, checks and next action. After you approve it, the agent writes <code>.contextcapsule/latest.json</code> and a readable Markdown copy.</p>
+          <code class="agent-snippet" id="create-handoff-prompt">Use the Context Capsule handoff skill. Capture this task's current state and one next action. Show me what you plan to write and keep the handoff local.</code>
+          <button class="task-action" type="button" hidden data-copy-target="create-handoff-prompt" aria-live="polite">Copy create handoff prompt</button>
         </article>
-        <article class="onboarding-card">
-          <div class="step-number">02 / HAND OFF</div>
-          <h2>Prompt your current agent</h2>
-          <p>It inspects the repository, separates observed facts from claims, and asks before writing anything.</p>
-          <div class="prompt-box">Create a Context Capsule handoff for this task. Keep it local and show me what will be written first.</div>
-        </article>
-        <article class="onboarding-card">
-          <div class="step-number">03 / RESUME</div>
-          <h2>Open your next agent</h2>
-          <p>The receiving agent checks that the repository still matches before relying on the saved state.</p>
-          <div class="prompt-box">Resume this task from .contextcapsule/latest.json. Check freshness before continuing.</div>
-          <div class="resume-result"><strong>Compatible</strong>Objective, decisions, verification, blockers, and next action are ready.</div>
+        <article class="first-task" id="resume-handoff">
+          <h3>Resume a handoff</h3>
+          <p>For example, open the same checkout in Codex after working in Claude Code. The receiving agent checks whether the repository still matches before taking the next step.</p>
+          <code class="agent-snippet" id="resume-handoff-prompt">Use the Context Capsule handoff skill to resume from .contextcapsule/latest.json. Check whether the repository still matches and tell me what needs rechecking before you continue.</code>
+          <button class="task-action" type="button" hidden data-copy-target="resume-handoff-prompt" aria-live="polite">Copy resume handoff prompt</button>
+          <p><a href="/example">Explore a sample handoff</a></p>
         </article>
       </div>
-      <div class="start-note">
-        <span>The handoff stays in your repository by default. No account, API key, or upload is required.</span>
-        <a href="https://github.com/Johnny-Z13/context-capsule/tree/main/.agents/skills/contextcapsule-handoff">Read the skill source →</a>
-      </div>
+      <p class="agent-note">No account, API key, or upload is required for a local handoff. <a href="/privacy">Read the privacy and sharing guide</a>.</p>
     </section>
 
     <section id="how-it-works">
@@ -608,12 +576,12 @@ export function renderLandingPage(): string {
       </div>
     </section>
 
-    <section>
-      <div class="section-label">Open source first, hosted when useful</div>
+    <section id="developer-integrations">
+      <div class="section-label">Developer integrations</div>
       <div class="hosted">
         <div>
           <h2>The skill and local format are the product.</h2>
-          <p>Read every instruction, run the bundled Node helper, adapt the format, or self-host the Hono/Postgres service. The hosted API remains available when you deliberately need a short-lived handoff URL for another machine or person.</p>
+          <p>Read every instruction, run the bundled Node helper, adapt the format, or self-host the Hono/Postgres service. Use the hosted API or MCP server only when you want a short-lived share URL. Anyone with that URL can read the hosted capsule.</p>
         </div>
         <div class="hosted-links">
           <a href="https://github.com/Johnny-Z13/context-capsule">Source and self-hosting →</a>
@@ -637,44 +605,35 @@ export function renderLandingPage(): string {
     </footer>
   </main>
   <script>
-    function fallbackCopy(command, source) {
-      var temporary = document.createElement('textarea');
-      temporary.value = command;
-      temporary.setAttribute('readonly', '');
-      temporary.style.position = 'fixed';
-      temporary.style.opacity = '0';
-      document.body.appendChild(temporary);
-      temporary.select();
-      var copied = false;
-      try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
-      temporary.remove();
-      if (!copied) {
-        var selection = window.getSelection();
-        var range = document.createRange();
-        range.selectNodeContents(source);
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
-      return copied;
+    for (const button of document.querySelectorAll('[data-copy-target]')) {
+      button.hidden = false;
+      const source = document.getElementById(button.dataset.copyTarget);
+      const originalLabel = button.textContent;
+      let reset;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(source.textContent.trim());
+          button.textContent = 'Copied';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = 'Selected. Copy it now.';
+        }
+        clearTimeout(reset);
+        reset = setTimeout(() => { button.textContent = originalLabel; }, 2500);
+      });
     }
-    async function copyText(sourceId, buttonId, resetLabel) {
-      var source = document.getElementById(sourceId);
-      var command = source.textContent;
-      var button = document.getElementById(buttonId);
-      var copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try { await navigator.clipboard.writeText(command); copied = true; } catch (error) { copied = false; }
-      }
-      if (!copied) copied = fallbackCopy(command, source);
-      button.textContent = copied ? 'Copied' : 'Selected';
-      setTimeout(function () { button.textContent = resetLabel; }, 2500);
+
+    function openLinkedAgent() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.matches('details[data-agent-setup]')) target.open = true;
     }
-    function copyInstall() {
-      return copyText('install-command', 'copy-button', 'Copy install command');
-    }
-    function copySetupPrompt() {
-      return copyText('setup-prompt', 'copy-setup-button', 'Copy AI setup prompt');
-    }
+
+    window.addEventListener('hashchange', openLinkedAgent);
+    openLinkedAgent();
   </script>
 </body>
 </html>`
